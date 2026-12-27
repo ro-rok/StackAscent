@@ -1,6 +1,6 @@
 // A1's opening on A3's page: the same mountain, headline and panel. The clouds are separate
 // elements so they can cross the sky on the compositor instead of repainting the drawing.
-import { B } from './layout.mjs';
+import { B, words } from './layout.mjs';
 import { terrain, sky } from './terrain.mjs';
 import { HINT_LEVELS } from '../src/lib/data.js';
 const PUFF = [
@@ -26,12 +26,12 @@ const cloud = (c, i) => {
 const SHORT = 'Return the positions of the two numbers that add up to the target.';
 const APP = `${B}/app/#/focus/two-sum`;
 export const hero = () => `<section class="hero" aria-labelledby="hero-h" data-hero>${sky({ seed: 4, id: 'hero-sky', clear: 700, clouds: 0 })}<div class="clds" aria-hidden="true">${CLOUDS.map(cloud).join('')}</div>
-<div class="hero-in"><div class="hero-mtn">${terrain({ id: 'hero-mtn', view: '-50 160 1210 650', labels: true, start: true, flag: true, ropes: true })}</div>
-<div class="hero-copy"><p class="hero-tag">Solve. Learn. Ascend.</p><h1 id="hero-h">Take only the help you need.</h1>
+<i class="shoot" aria-hidden="true"></i><div class="hero-in"><div class="hero-mtn">${terrain({ id: 'hero-mtn', view: '-50 160 1210 650', labels: true, start: true, flag: true, ropes: true })}</div>
+<div class="hero-copy"><p class="hero-tag">Solve. Learn. Ascend.</p><h1 id="hero-h">${words('Take only the help you need.')}</h1>
 <p class="lead">Practise company interview questions. When you get stuck, open one of six hint levels.</p>
 <div class="hero-acts"><a class="btn btn-1 btn-lg" data-start href="${APP}">Start with Two Sum</a><a class="btn btn-1 btn-lg" data-resume href="${APP}" hidden>Continue Two Sum</a><button class="btn btn-lg" type="button" data-next>I’m stuck, show level 1</button></div>
 <p class="hero-resume" data-resume-when hidden></p>
 <div class="hero-panel"><p class="hp-top">Two Sum <span>Easy</span></p><div class="hp-body" data-panel tabindex="0" role="region" aria-label="Two Sum and the hint you opened"><p>${SHORT}</p><pre>nums = [2,7,11,15]
 target = 9
 → [0,1]</pre><p class="hp-next">You haven’t opened a hint. Level 1 is ${HINT_LEVELS[0].name}.</p></div></div></div></div>
-<button class="scenery" type="button" data-scenery aria-pressed="false" aria-label="Pause clouds"><svg class="ps" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg><span>Pause clouds</span></button></section>`;
+<button class="scenery" type="button" data-scenery aria-pressed="false" aria-label="Pause scenery"><svg class="ps" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg><span>Pause scenery</span></button></section>`;

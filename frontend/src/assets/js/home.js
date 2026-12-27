@@ -5,10 +5,11 @@ import { HINT_LEVELS, SIMULATED_LABEL, question } from '../../lib/data.js';
 import { mountProfile } from './profile.mjs';
 import { renderHint } from './hints.js';
 import { momentText } from './route.js';
-import { paint } from './mountain.js';
+import { paint, climb } from './mountain.js';
+import { lean } from './motion.js';
 import { clouds } from './clouds.js';
 const APP = '/app/', S = () => practice.get('two-sum');
-clouds();
+clouds(); lean(document.querySelector('.hero'));
 
 // Opening: one question, one button for the next level. The panel and the mountain show the same record.
 const hero = $('[data-hero]'), next = $('[data-next]'), panel = $('[data-panel]'), idle = panel.innerHTML;
@@ -25,7 +26,7 @@ const drawResume = () => {
 };
 const reveal = () => {
   practice.begin('two-sum'); const h = practice.revealNext('two-sum'); if (!h) return; draw(); announce(`Level ${h.level}, ${h.name}. ${h.text}`);
-  if (!reduced) { const r = $(`.rope[data-rope="${h.level}"]`, hero), L = r.getTotalLength(); r.animate([{ strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDasharray: `${L} ${L}`, strokeDashoffset: 0 }], { duration: 850, easing: 'cubic-bezier(.2,.7,.1,1)' }); }
+  if (!reduced) climb(hero, h.level);
 };
 next.addEventListener('click', () => {
   if (S().hints !== 5) return reveal();

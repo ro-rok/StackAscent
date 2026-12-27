@@ -25,6 +25,7 @@ export function bindTabs(list, onChange) {
   const select = (tab, focus) => {
     tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; const p = document.getElementById(t.getAttribute('aria-controls')); if (p) p.hidden = !on; });
     if (focus) tab.focus();
+    if (!reduced()) document.getElementById(tab.getAttribute('aria-controls'))?.animate?.([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.1,1)' });
     onChange?.(tab.dataset.tab, tab);
   };
   tabs.forEach((t, i) => {
@@ -71,7 +72,14 @@ document.addEventListener('click', (e) => {
 
 export function bindTheme(onChange) {
   const sync = () => { const light = document.documentElement.dataset.theme === 'light'; $$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme')); };
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-theme-toggle]')) { toggleTheme(); sync(); onChange?.(document.documentElement.dataset.theme); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-theme-toggle]'); if (!b) return;
+    const flip = () => { toggleTheme(); sync(); onChange?.(document.documentElement.dataset.theme); }, root = document.documentElement;
+    if (!document.startViewTransition || reduced()) return flip();
+    // day or night spreads out from the button
+    const r = b.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theming'); const v = document.startViewTransition(flip);
+    v.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    v.finished.catch(() => {}).finally(() => root.classList.remove('theming')); });
   sync(); return sync;
 }
 

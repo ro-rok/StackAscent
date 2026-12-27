@@ -3,6 +3,7 @@ import { bindAccount } from './account.js';
 import { boot } from '../../lib/app.js';
 import { $, $$, bindTheme, openDialog, bindTabs } from '../../lib/ui.js';
 import { mountProfile } from './profile.mjs';
+import { reveals, seen } from './motion.js';
 export const { practice, reduced } = boot('web');
 /** The question to go back to, from this browser's drafts. */
 export function saved() {
@@ -12,7 +13,8 @@ export function saved() {
 bindTheme();
 const menu = $('dialog.menu'); $('[data-menu-open]')?.addEventListener('click', (e) => openDialog(menu, { opener: e.currentTarget }));
 matchMedia('(min-width:1181px)').addEventListener('change', (e) => { if (e.matches && menu?.open) menu.close(); });
-$$('[data-profile]').forEach((w) => { if (!w.closest('.walk-nav')) { const at = Number(w.closest('[data-at]')?.dataset.at ?? 4); const h = w.closest('[data-at]')?.dataset; mountProfile(w, { reduced: true }).set({ at, to: Number(h?.to ?? at), hints: Number(h?.hints ?? 0) }); } });
+$$('[data-profile]').forEach((w) => { if (!w.closest('.walk-nav')) { const at = Number(w.closest('[data-at]')?.dataset.at ?? 4); const h = w.closest('[data-at]')?.dataset; const go = () => mountProfile(w, { reduced }).set({ at, to: Number(h?.to ?? at), hints: Number(h?.hints ?? 0) }, { ms: 1800 }); if (reduced) go(); else seen(w, go); } });
+reveals();
 $$('.shapes [role=tablist]').forEach((l) => bindTabs(l));
 bindAccount();
 // Stars never sit behind words: hide the ones within 12px of any text, again when the layout changes.

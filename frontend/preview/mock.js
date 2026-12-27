@@ -99,6 +99,7 @@
     }
     if ((m = /^\/questions\/[^/]+\/hints\/(\d)\/unlock$/.exec(path))) return a[`POST /hints/${m[1]}`] ? ok(a[`POST /hints/${m[1]}`]) : NOPE;
     if (/\/hints\/\d\/feedback$/.test(path)) return ok();
+    if (/^\/questions\/[^/]+\/attempts\/finish$/.test(path)) return ok({ outcome: { solved: 'solved_independent', stuck: 'stuck' }[body.outcome] || body.outcome, review_due_on: body.outcome === 'solved' ? later(3) : later(1) });
     if (/\/solve\.json$/.test(path) || /^\/timer\//.test(path)) return ok();
     if (path === '/tutor/chat') return ok(a['POST /tutor/chat']);
     if (/^\/tutor\/(session\/|reset)/.test(path)) return ok({ session_id: 'preview' });

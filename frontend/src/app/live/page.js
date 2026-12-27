@@ -1,5 +1,6 @@
 // Screens that wait for the server: a heading and placeholder at once, then the content, or a plain reason why not.
 import { $, $$, esc, announce } from '../../lib/ui.js';
+import { enter } from '../../assets/js/motion.js';
 export const B = '';
 export const nav = { prev: '', now: '', first: true };
 const mem = new Map();
@@ -19,7 +20,7 @@ export const page = ({ title, h1 = title, nav: tab, load, view, bare }) => (ctx)
       let out; try { const d = await load(ctx); if (!alive) return; out = view(ctx, d, { again: () => run(true) }); }
       catch (e) { if (!alive) return; if (!e.status && e.status !== 0) console.error(e); const x = e.status == null ? { status: 500, message: 'Something in this page went wrong.' } : e; const own = x.status === 401 || x.status === 404; out = { html: `<div class="frame pgx">${own ? problem(x, ctx.path, 'h1') : `<div class="ph"><h1>${esc(t)}</h1></div>${problem(x, ctx.path)}`}</div>`, mount: (r) => { $('[data-again]', r)?.addEventListener('click', () => { r.innerHTML = `<div class="frame pgx"><h1>${esc(t)}</h1><div class="sk" aria-busy="true"><i></i><i></i><i></i></div></div>`; run(true); }); } }; }
       if (typeof clean === 'function') clean(); const a = document.activeElement, mine = a === document.body || root.contains(a), y = scrollY;
-      root.innerHTML = out.html; clean = out.mount?.(root); if (out.title) document.title = `${out.title} · StackAscent`;
+      if (!again) enter(root); root.innerHTML = out.html; clean = out.mount?.(root); if (out.title) document.title = `${out.title} · StackAscent`;
       if (mine && (!first || again)) { const id = /^\/(focus|review)\/([^?]+)/.exec(from)?.[2], back = !again && id && !ctx.path.startsWith('/review/') && $$('a[href^="#/focus/"]', root).find((x) => x.getAttribute('href').includes(id)); const h = back || $('h1', root); if (h && !bare) { if (h.tagName === 'H1') h.tabIndex = -1; h.focus({ preventScroll: true }); if (back) back.scrollIntoView({ block: 'center' }); } }
       if (again) scrollTo(0, y); else announce(document.title);
     };

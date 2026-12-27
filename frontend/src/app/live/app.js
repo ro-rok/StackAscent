@@ -1,4 +1,5 @@
 import { createApp } from '../../lib/app.js';
+import { slideNav, flag } from '../../assets/js/motion.js';
 import { $, $$, esc, bindTabs, openDialog, toast, announce } from '../../lib/ui.js';
 import { ago, lineDiff } from '../../lib/session.js';
 import { HINT_LEVELS, COMPANY_GROUPS } from '../../lib/data.js';
@@ -122,7 +123,7 @@ ${api.user() ? `<section class="qk" aria-labelledby="qk-h"><h2 id="qk-h"><label 
 ${api.user() ? recordHTML : ''}
 <section class="nx" aria-labelledby="nh"><h2 id="nh">What next?</h2><div class="acts"><a class="btn btn-1" data-reopen href="#/focus/${E(m.id)}?at=${s.hints ? 'revise' : 'attempt'}">Keep working on this</a>${s.outcome === 'solved' ? '<button class="btn" type="button" data-un>Mark as not solved</button>' : ''}<button class="btn" type="button" data-blank>Try again from blank</button><a class="btn" href="#/companies${m.companyRef ? `/${E(m.companyRef)}` : ''}">Pick another ${m.company ? `${esc(m.company)} ` : ''}question</a></div></section></div></div>${startOverDialog('over', m.title)}</div>`,
     mount(root) {
-      mountProfile($('[data-profile]', root), { reduced: ctx.reduced }).set({ at: s.outcome ? 4 : reached(s), to: reached(s), hints: s.hints }, { ms: 900 });
+      mountProfile($('[data-profile]', root), { reduced: ctx.reduced }).set({ at: s.outcome ? 4 : reached(s), to: reached(s), hints: s.hints }, { ms: 900 }); if (s.outcome === 'solved' && nav.prev.startsWith('/focus/')) setTimeout(() => { const p = $('[data-profile]', root); if (p) flag(p); }, 950);
       const redo = () => { ctx.refresh({ keepFocus: false }); };
       const record = api.user() ? mountRecord(root, { w, slug, id: m.id, onApply: redo }) : null;
       $('#rn', root).addEventListener('input', (e) => { w.saveNotes(slug, e.target.value); record?.queue(); }); $('#rr', root).addEventListener('input', (e) => { w.saveReflection(slug, e.target.value); record?.queue(); });
@@ -185,7 +186,7 @@ const motion = () => { const forced = new URLSearchParams(location.search).get('
 const admin = (ctx) => adminPage(ctx); let adminPage = page({ title: 'Admin', nav: 'admin', load: async () => { need(); if (!api.user().admin) throw new api.ApiError(403, 'This page is for admins.'); return import('./admin.js'); }, view: (ctx, m) => m.view(ctx) });
 
 const app = createApp({ key: 'web', home: '/dashboard', notFound: lost, routes: [['/dashboard', dashboard, { nav: 'dashboard' }], ['/companies', companies, { nav: 'companies' }], ['/companies/:slug', list, { nav: 'companies' }], ['/focus/:ref', focus, { nav: 'focus' }], ['/review/:slug', review, { nav: 'dashboard' }], ['/plan', plan, { nav: 'dashboard' }], ['/compare', compare, { nav: 'companies' }], ['/challenge', challengeHub, { nav: 'challenge' }], ['/challenge/pattern', patternChallenge, { nav: 'challenge' }], ['/challenge/q/:ref', exercises, { nav: 'challenge' }], ['/interview/:id', interviewRoom, { nav: 'challenge' }], ['/replay/:id', replay, { nav: 'challenge' }], ['/revise', revise, { nav: 'revise' }], ['/progress', progress, { nav: 'progress' }], ['/analytics', stats, { nav: 'progress' }], ['/history', past, { nav: 'progress' }], ['/profile', profile, { nav: 'profile' }], ['/admin', admin, { nav: 'admin' }]],
-  onRoute(ctx) { motion(); nav.prev = nav.now = ctx.path; nav.first = false; head(); } });
+  onRoute(ctx) { motion(); nav.prev = nav.now = ctx.path; nav.first = false; head(); slideNav(); } });
 function head() {
   const u = api.user(); $('[data-acct]').innerHTML = u ? '<button class="btn btn-sm hs" type="button" data-live-signout>Log out</button>' : `<a class="btn btn-sm hs" href="${esc(loginLink(location.hash.slice(1)))}">Log in</a><a class="btn btn-sm btn-1" href="${B}/signup/">Sign up</a>`; $('[data-admin-link]').hidden = !u?.admin;
   $('[data-status]').textContent = u ? 'Drafts and notes are saved in this browser and to your account.' : 'Drafts and notes stay in this browser.';
