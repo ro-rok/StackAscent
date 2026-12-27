@@ -14,7 +14,10 @@ six levels of progressive AI assistance, personalised preparation plans and adap
 
 It is a companion to LeetCode: you try a question there and **take only the help you need** here.
 
-![The StackAscent home page](docs/brand/home.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/brand/home.png">
+  <img src="docs/brand/climb.gif" alt="The StackAscent home page: each help level opened lights part of the mountain and moves the climber up the trail, then day turns to night" width="100%">
+</picture>
 
 ## What it does
 
@@ -35,7 +38,11 @@ StackAscent does not run or judge code, does not use Premium content, and predic
   <img src="docs/brand/phone-night.png" alt="The route page on a phone in the night theme" width="22%">
 </p>
 
-Screenshots use made-up sample data.
+Logging a question as solved raises a flag at the end of its trail:
+
+<p><img src="docs/brand/solve.gif" alt="Finishing a question: choosing I solved it opens the review page, where a flag goes up at the end of the trail" width="100%"></p>
+
+Screenshots and recordings use made-up sample data.
 
 ## Engineering
 
