@@ -51,21 +51,14 @@ The marks have not been searched against registered trademarks or existing logos
 | Cookie names, API routes, environment variable names | Contracts with what is already deployed |
 | Log channel name `grindmate` | Internal; log filters may use it |
 | Source name "Existing GrindMate data" in the catalog migration | It is written into migration records, which are history. It shows as the source of data carried over by that migration |
-| Repository address `ro-rok/GrindMate.AI`, including the issues link | Only the owner can rename the repository |
 | `grind-mate-ai.vercel.app` and `grindmate-ai.onrender.com` | Live addresses |
 | `leetcode-tracker-frontend/` and the Rails files | The earlier versions. The old React app is still what the public address serves, and it still says GrindMate until the site is switched |
 | "Ascend" | The name of the design, not shown as a product name |
 
-## GitHub drafts
+## GitHub
 
-**Repository name:** `StackAscent`
+Done on 2026-12-27: the repository was renamed to `ro-rok/StackAscent` (old links redirect), with the description,
+topics, social preview image and the profile page's project entry updated.
 
-**Description:**
-
-> StackAscent helps software engineers prepare for technical interviews through company-specific coding questions, six levels of progressive AI assistance, personalised preparation plans and adaptive spaced repetition.
-
-**Website:** `https://stackascent.vercel.app` once it works. The one set now, `grindmate-ai.vercel.app`, is dead.
-
-**Topics:** `interview-preparation` `fastapi` `mongodb` `spaced-repetition` `llm` `coding-interviews`
-
-**Social preview:** upload [`brand/social-card.png`](brand/social-card.png) under Settings → General.
+**Website:** set to `https://grind-mate-ai.vercel.app/`, the address that works today. Change it to
+`https://stackascent.vercel.app` once that one does.

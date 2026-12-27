@@ -85,7 +85,7 @@ To look round with no backend at all: `cd frontend && npm run preview`.
 [Operations](docs/OPERATIONS.md) · [Decisions](docs/project/DECISION_LOG.md) ·
 [Brand](docs/REBRAND.md) · [Interview notes](docs/INTERVIEW_PREPARATION.md)
 
-StackAscent was previously called GrindMate.AI; the repository and some addresses still carry that name.
+StackAscent was previously called GrindMate.AI; some live addresses still carry that name.
 
 ## Credits
 
