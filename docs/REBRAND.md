@@ -16,13 +16,13 @@ The brand uses the Ascend design as it is: Familjen Grotesk, ink `#1b1d2a` and a
 ## Logo
 
 Five concepts, drawn for this project: **Summit Layers**, **Brace Peak**, **Switchback**, **SA Ridge** and
-**Rising Frames**. Summit Layers is applied until another is chosen. To compare them in place:
+**Rising Frames**. The owner chose **Summit Layers** on 2026-12-27. To see all five in place:
 
 ```bash
 cd frontend && node brand/preview.mjs
 ```
 
-To switch, which rewrites the favicon, app icons, social card, manifest and README logos:
+To switch later, which rewrites the favicon, app icons, social card, manifest and README logos:
 
 ```bash
 cd frontend && node brand/apply.mjs 3
