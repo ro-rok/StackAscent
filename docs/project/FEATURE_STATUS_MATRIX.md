@@ -29,5 +29,5 @@ production or against a live model.
 | Accessibility | Partial | Automated: control names, visible focus, one dialog, 375 px. No screen-reader or full keyboard audit |
 | Automated end-to-end browser tests | Done, local | 15 journeys in headless Chrome; not in CI, no Safari or Firefox |
 | Browser extension (optional) | **Not built** | Left until the core is proven |
-| Removing the old Rails and React code | **Not done** | Not verified safe |
+| Removing the old Rails and React code | **Part done** | React removed; Rails kept |
 | Deployment | Partial | API and web app live since 2026-12-27; signing in on the live site is not yet verified. See `../DEPLOYMENT_STACKASCENT.md` |

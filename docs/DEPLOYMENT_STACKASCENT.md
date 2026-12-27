@@ -70,5 +70,5 @@ The new app keeps its `gm-` storage keys on purpose: renaming them would lose sa
 
 ## Going back
 
-Remove the new domain in Vercel and take it out of `FRONTEND_ORIGINS`. To return to the old React app, set Root Directory
-to `leetcode-tracker-frontend`. No data changes in any of these steps.
+Remove the new domain in Vercel and take it out of `FRONTEND_ORIGINS`. The old React app
+has been removed from the repository; it is in Git history before the cleanup. No data changes in any of these steps.

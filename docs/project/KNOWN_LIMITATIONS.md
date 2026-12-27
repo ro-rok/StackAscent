@@ -23,5 +23,5 @@
 - Browser tests in CI, and any run in Safari, Firefox or on a real phone.
 - A screen-reader and full keyboard audit.
 - The optional Chromium side panel.
-- Removal of the legacy Rails application and `leetcode-tracker-frontend`.
+- Removal of the legacy Rails application.
 - Email-based password reset (recovery uses security questions, which is weaker).

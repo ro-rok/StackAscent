@@ -92,7 +92,7 @@ To look round with no backend at all: `cd frontend && npm run preview`.
 | `fastapi_backend/` | The API |
 | `frontend/` | The web app |
 | `docs/` | How it works and how to run it |
-| `app/`, `config/`, `leetcode-tracker-frontend/` and related | The earlier Rails and React versions, kept for now |
+| `app/`, `config/` and related | The earlier Rails version, kept for now |
 
 ## Documentation
 

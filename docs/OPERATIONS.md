@@ -70,7 +70,7 @@ Deploy the backend before the web app: the new pages call routes the old backend
 users may need to sign in again.
 
 ## Rolling back
-- **Web app:** redeploy the previous build. `leetcode-tracker-frontend` has not been tried against the new backend.
+- **Web app:** redeploy the previous build.
 - **Backend:** redeploy the previous commit. The old `questions` collection is still there.
 - **Migration:** `python -m app.catalog.migrate --rollback` restores every merged or re-pointed learner record from
   `migration_archive`. Roll back later imports first. Work recorded after the migration under new ids is not

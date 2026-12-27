@@ -1,4 +1,4 @@
-// Makes one concept the logo everywhere:   node brand/apply.mjs 3
+// Redraws every logo file from the mark:   node brand/apply.mjs 1
 // Rewrites brand/chosen.mjs, the favicon, the app icons, the social card, the web app manifest and the README logos.
 // The PNG files are drawn with the installed Chrome, the same one the end-to-end tests use.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -8,7 +8,7 @@ import { launch } from '../e2e/chrome.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), src = path.join(here, '..', 'src'), docs = path.join(here, '..', '..', 'docs', 'brand');
 const id = Number(process.argv[2]);
-if (!CONCEPTS.some((c) => c.id === id)) { console.error(`Give a concept number:\n${CONCEPTS.map((c) => `  ${c.id}  ${c.name}`).join('\n')}`); process.exit(1); }
+if (!CONCEPTS.some((c) => c.id === id)) { console.error(`Give a mark number:\n${CONCEPTS.map((c) => `  ${c.id}  ${c.name}`).join('\n')}`); process.exit(1); }
 
 const put = (file, data) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, data); };
 put(path.join(here, 'chosen.mjs'), `// Written by brand/apply.mjs. The concept in use: ${concept(id).name}.\nexport const CHOSEN = ${id};\n`);
@@ -43,4 +43,4 @@ try {
   await shot(socialCard(id), 1200, 630, path.join(src, 'og.png'));
   fs.copyFileSync(path.join(src, 'og.png'), path.join(docs, 'social-card.png'));
 } finally { await browser.close(); }
-console.log(`${concept(id).name} is now the logo. Rebuild to see it: npm run preview`);
+console.log(`${concept(id).name} logo files redrawn. Rebuild to see it: npm run preview`);

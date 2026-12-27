@@ -1,7 +1,7 @@
 # StackAscent frontend
 
 Plain HTML, CSS and JavaScript modules. No packages and no framework; Node 18+ builds the pages.
-It replaces `leetcode-tracker-frontend/`, which is kept so you can switch back.
+It replaces an earlier React app, which is in Git history.
 
 ## Run it here
 
@@ -28,7 +28,7 @@ it. When an answer from the server changes shape, record the sample data again (
 2. In the Vercel project, set **Root Directory** to `frontend` and turn off any build command override. `vercel.json` has the rest.
 3. Keep `VITE_API_URL` set to the backend's address. The build stops with a message if it is missing.
 
-To go back, set Root Directory to `leetcode-tracker-frontend` again.
+
 
 ## Where things are
 

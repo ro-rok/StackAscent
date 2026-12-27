@@ -15,20 +15,14 @@ The brand uses the Ascend design as it is: Familjen Grotesk, ink `#1b1d2a` and a
 
 ## Logo
 
-Five concepts, drawn for this project: **Summit Layers**, **Brace Peak**, **Switchback**, **SA Ridge** and
-**Rising Frames**. The owner chose **Summit Layers** on 2026-12-27. To see all five in place:
+The mark is **Summit Layers**, drawn for this project and chosen by the owner on 2026-12-27 from five concepts. The others
+are in Git history. To redraw the favicon, app icons, social card, manifest and README logos after editing it:
 
 ```bash
-cd frontend && node brand/preview.mjs
+cd frontend && node brand/apply.mjs 1
 ```
 
-To switch later, which rewrites the favicon, app icons, social card, manifest and README logos:
-
-```bash
-cd frontend && node brand/apply.mjs 3
-```
-
-The marks have not been searched against registered trademarks or existing logos. Do that before relying on one.
+The mark has not been searched against registered trademarks or existing logos. Do that before relying on one.
 
 ## Changed
 
@@ -52,7 +46,7 @@ The marks have not been searched against registered trademarks or existing logos
 | Log channel name `grindmate` | Internal; log filters may use it |
 | Source name "Existing GrindMate data" in the catalog migration | It is written into migration records, which are history. It shows as the source of data carried over by that migration |
 | `grind-mate-ai.vercel.app` and `grindmate-ai.onrender.com` | Live addresses |
-| `leetcode-tracker-frontend/` and the Rails files | The earlier versions. The old React app is still what the public address serves, and it still says GrindMate until the site is switched |
+| The Rails files | The earlier version |
 | "Ascend" | The name of the design, not shown as a product name |
 
 ## GitHub
@@ -60,5 +54,4 @@ The marks have not been searched against registered trademarks or existing logos
 Done on 2026-12-27: the repository was renamed to `ro-rok/StackAscent` (old links redirect), with the description,
 topics, social preview image and the profile page's project entry updated.
 
-**Website:** set to `https://grind-mate-ai.vercel.app/`, the address that works today. Change it to
-`https://stackascent.vercel.app` once that one does.
+**Website:** set to `https://stackascent.vercel.app/`.
