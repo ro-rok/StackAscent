@@ -216,7 +216,7 @@ async def replay(db, user_id, interview_id: str) -> dict:
              "stages_not_reached": [s for s in STAGES[:-1] if s not in stages]}
     return {"interview": await _view(db, doc), "facts": facts,
             "events": [{"id": str(e["_id"]), "kind": e["kind"], "data": e.get("data", {}), "at": aware(e["at"]).isoformat()} for e in events],
-            "note": "The result is what you reported from LeetCode. GrindMate did not run your code."}
+            "note": "The result is what you reported from LeetCode. StackAscent did not run your code."}
 
 
 class Point(BaseModel):

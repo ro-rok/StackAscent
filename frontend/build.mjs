@@ -29,14 +29,14 @@ const ic = { dashboard: 'M3 19h5v-5h5V9h5V4h3', companies: 'M4 6h16M4 12h16M4 18
 const nav = [['dashboard', 'Your route'], ['companies', 'Questions'], ['challenge', 'Challenge'], ['revise', 'Review'], ['progress', 'Progress']];
 const css = ['tokens', 'workspace', 'app', 'phone'].map((x) => `/assets/css/${x}.css`);
 const modules = ['/lib/app.js', '/lib/ui.js', '/lib/session.js', '/lib/data.js', '/app/live/model.js', '/app/live/page.js', '/app/live/kit.js', '/app/live/sync.js', '/app/live/focus.js', '/app/focus.js', '/assets/js/route.js', '/assets/js/api.js'];
-write('app/index.html', doc({ key: KEY, title: 'GrindMate.AI', desc: 'Your questions, drafts and help.', index: false, css, modules, scripts: ['/app/live/app.js'], body: `<a class="skip" href="#view" data-skip>Skip to content</a>
-<header class="bar"><div class="frame"><a class="logo" href="/" aria-label="GrindMate.AI home page">${markSVG}<span>GrindMate.AI</span></a><nav aria-label="App"><ul>${nav.map(([k, l]) => `<li><a data-nav="${k}" href="#/${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[k]}"/></svg><span>${l}</span></a></li>`).join('')}</ul></nav><div class="bar-a"><a class="icon" data-nav="profile" href="#/profile" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic.profile}"/></svg></a><button class="icon" type="button" data-theme-toggle aria-label="Switch theme">${themeIcon}</button><span data-acct></span></div></div></header>
-<main id="view" tabindex="-1"><noscript><p class="frame">GrindMate.AI needs JavaScript for this page.</p></noscript></main>
+write('app/index.html', doc({ key: KEY, title: 'StackAscent', desc: 'Your questions, drafts and help.', index: false, css, modules, scripts: ['/app/live/app.js'], body: `<a class="skip" href="#view" data-skip>Skip to content</a>
+<header class="bar"><div class="frame"><a class="logo" href="/" aria-label="StackAscent home page">${markSVG}<span>StackAscent</span></a><nav aria-label="App"><ul>${nav.map(([k, l]) => `<li><a data-nav="${k}" href="#/${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[k]}"/></svg><span>${l}</span></a></li>`).join('')}</ul></nav><div class="bar-a"><a class="icon" data-nav="profile" href="#/profile" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic.profile}"/></svg></a><button class="icon" type="button" data-theme-toggle aria-label="Switch theme">${themeIcon}</button><span data-acct></span></div></div></header>
+<main id="view" tabindex="-1"><noscript><p class="frame">StackAscent needs JavaScript for this page.</p></noscript></main>
 <footer class="af frame"><p data-status></p><p><a class="tlink" href="#/admin" data-admin-link hidden>Admin</a></p></footer>` }));
 
 // ---- addresses of the previous React site, listed in vercel.json, are answered by this page
 write('moved/index.html', `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>GrindMate.AI</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>StackAscent</title>
 <script>(function () {
   var p = location.pathname.split('/').filter(Boolean), to = '/' + p.join('/');
   if (p[0] === 'companies' && p[2] === 'focus' && p[3]) to = '/focus/' + p[3];

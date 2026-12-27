@@ -1,4 +1,4 @@
-# GrindMate.AI frontend
+# StackAscent frontend
 
 Plain HTML, CSS and JavaScript modules. No packages and no framework; Node 18+ builds the pages.
 It replaces `leetcode-tracker-frontend/`, which is kept so you can switch back.

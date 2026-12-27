@@ -1,21 +1,58 @@
-# GrindMate.AI
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+    <img src="docs/brand/logo-light.svg" alt="StackAscent" height="56">
+  </picture>
+</p>
 
-<img src="./leetcode-tracker-frontend/public/logo-bg.webp" alt="GrindMate.AI Logo" class="logo"/>
+# StackAscent — Adaptive Coding Interview Preparation Platform
 
-A companion to LeetCode: find questions a company is reported to ask, try them there, and **take only the help
-you need** here.
+**Solve. Learn. Ascend.** &nbsp;More skill. Less help.
+
+StackAscent helps software engineers prepare for technical interviews through company-specific coding questions,
+six levels of progressive AI assistance, personalised preparation plans and adaptive spaced repetition.
+
+It is a companion to LeetCode: you try a question there and **take only the help you need** here.
+
+![The StackAscent home page](docs/brand/home.png)
+
+## What it does
 
 - **Six help levels**, enforced by the server: constraints, pattern, approach, pseudocode, skeleton, solution.
 - **Company lists** with one record per problem, comparison across companies and a daily plan.
-- **Memory of your practice:** saved drafts, attempt outcomes, revision dates, mistakes and flashcards.
+- **Memory of your practice:** saved drafts, attempt outcomes, review dates, mistakes and flashcards.
 - **Practice beyond solving:** blind pattern recognition, changed constraints, edge cases, explain-it-back,
-  a timed interview with replay.
+  and a timed interview with replay.
 - **Free to run:** MongoDB and Groq's free tier. OpenAI and Anthropic only with your own key, billed to you.
 
-GrindMate does not run or judge code, does not use Premium content, and predicts no hiring result.
+StackAscent does not run or judge code, does not use Premium content, and predicts no hiring result.
 
-**Status:** this is not deployed. Only Groq has had a small live check (OpenAI and Anthropic are tested with mocks), and no company data is included.
-See the [feature status](docs/project/FEATURE_STATUS_MATRIX.md).
+## Engineering
+
+A modular monolith: one FastAPI service, one MongoDB database and a static web app with no third-party packages.
+
+```mermaid
+flowchart LR
+  B[Browser<br/>HTML, CSS, ES modules] -- HTTPS, cookies + CSRF token --> A[FastAPI]
+  A --> M[(MongoDB)]
+  A -- tutor calls --> P[Groq / OpenAI / Anthropic]
+  A -- problem text, cached --> L[LeetCode public GraphQL]
+  A -- admin-triggered import --> G[GitHub list repository]
+```
+
+| Area | How it works |
+|---|---|
+| **Data ingestion** | Imports are staged, previewed (new, changed, retired, duplicate, rejected), approved, journalled and can be rolled back. A checksum stops the same content being staged twice. No outside source is approved by default. [Details](docs/DATASET_PROVENANCE.md) |
+| **Tutor pipeline** | One path for every reply: check the level is open, reserve quota, call the model, check the reply against the level, rewrite once or withhold. [Policy](docs/HINT_POLICY.md) · [Models and limits](docs/LLM_PROVIDERS.md) |
+| **LLM evaluation** | 32 problems written for this project, each at all six levels plus attempts to talk the tutor past them. The live runs are small and have had no human review, so they rank nothing. [Method and results](docs/EVALUATION.md) |
+| **Security** | bcrypt, rotating refresh tokens with reuse detection, origin and token CSRF checks, layered rate limits, learner keys encrypted with Fernet, learner text fenced off inside prompts, secret scanning in CI. [Details](docs/SECURITY.md) |
+| **Adaptive learning** | Fixed rules shown to the learner, not model guesses: review after 3, 7 and 21 days, moved by how much help was used. [Architecture](docs/ARCHITECTURE.md) |
+| **Testing** | API tests against a real MongoDB, web unit tests and end-to-end journeys in headless Chrome. [Results](docs/project/TEST_RESULTS.md) |
+
+**Status:** the API is deployed. The public web address still serves the earlier React app until the
+[deployment checklist](docs/DEPLOYMENT_STACKASCENT.md) is done. Only Groq has had a small live check (OpenAI and
+Anthropic are tested with mocks), and the repository contains no company data.
+See the [feature status](docs/project/FEATURE_STATUS_MATRIX.md) and [known limitations](docs/project/KNOWN_LIMITATIONS.md).
 
 ## Start
 
@@ -29,13 +66,14 @@ cd frontend && npm run dev
 ```
 
 Set the variables from [`fastapi_backend/.env.example`](fastapi_backend/.env.example) in `fastapi_backend/.env` first.
+To look round with no backend at all: `cd frontend && npm run preview`.
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `fastapi_backend/` | The API |
-| `frontend/` | The web app, no third-party packages |
+| `frontend/` | The web app |
 | `docs/` | How it works and how to run it |
 | `app/`, `config/`, `leetcode-tracker-frontend/` and related | The earlier Rails and React versions, kept for now |
 
@@ -45,7 +83,9 @@ Set the variables from [`fastapi_backend/.env.example`](fastapi_backend/.env.exa
 [Help levels and prompts](docs/HINT_POLICY.md) · [Models, keys and limits](docs/LLM_PROVIDERS.md) ·
 [Data sources](docs/DATASET_PROVENANCE.md) · [Evaluation](docs/EVALUATION.md) ·
 [Operations](docs/OPERATIONS.md) · [Decisions](docs/project/DECISION_LOG.md) ·
-[Limitations](docs/project/KNOWN_LIMITATIONS.md) · [Interview notes](docs/INTERVIEW_PREPARATION.md)
+[Brand](docs/REBRAND.md) · [Interview notes](docs/INTERVIEW_PREPARATION.md)
+
+StackAscent was previously called GrindMate.AI; the repository and some addresses still carry that name.
 
 ## Credits
 

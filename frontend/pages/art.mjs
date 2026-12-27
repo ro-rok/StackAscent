@@ -185,11 +185,6 @@ export function terrainField({ seed = 9, w = 1440, h = 420, rows = 22, cls = 'te
   return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${d}</svg>`;
 }
 
-export function markSVG() {
-  // Original GrindMate.AI mark for this concept: a terraced peak inside a rounded tile.
-  return `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="mark-bg" width="32" height="32" rx="9"/><path class="mark-l1" d="M5 24c4-1.6 18-1.6 22 0l-2 2.6H7z"/><path class="mark-l2" d="M8.5 20c3-1.2 12-1.2 15 0l-1.6 2.6H10z"/><path class="mark-l3" d="M12 15.6c2-.8 6-.8 8 0l-1.4 2.6h-5.2z"/><path class="mark-l4" d="M14.6 11.6c.8-.4 2-.4 2.8 0L16 6z"/></svg>`;
-}
-
 /** Pastel topographic plan: two summits, filled rings, a dotted route and a pin. */
 export function topoMap({ w = 700, h = 520, seed = 5, id = 'topo' } = {}) {
   const a = contourField({ cx: w * 0.42, cy: h * 0.5, R: w * 0.46, rings: 14, seed, squash: 0.62 });

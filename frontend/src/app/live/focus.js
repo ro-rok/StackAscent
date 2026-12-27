@@ -52,7 +52,7 @@ function bindLive(root, w, key, o) {
   const { q } = o, me = api.user(), id = q.id, off = []; let alive = true, dirty = false, saveT, sid = null, state = 'not_started', solved = Boolean(q.solved);
   const on = (el, ev, fn, x) => { if (el) { el.addEventListener(ev, fn, x); off.push(() => el.removeEventListener(ev, fn, x)); } };
   w.begin(key); const S = () => w.get(key);
-  const quiet = (p) => p.catch((e) => { if (e.status !== 401) console.info('[GrindMate]', e.message); });
+  const quiet = (p) => p.catch((e) => { if (e.status !== 401) console.info('[StackAscent]', e.message); });
   const fail = (el, e, retry) => { if (!el) return toast(e.message); el.hidden = false; el.dataset.k = 'error'; el.innerHTML = `<p class="err-msg" role="alert">${esc(e.status === 401 ? 'Log in to ask for help. Your draft stays here.' : e.message)}${esc(until(e))}</p>${e.status === 401 ? `<a class="btn btn-sm btn-1" href="${esc(loginLink(`/focus/${id}`))}">Log in</a>` : e.status === 429 ? '<a class="tlink" href="#/profile">Use your own key</a>' : '<button type="button" class="retry" data-retry>Try again</button>'}`; $('[data-retry]', el)?.addEventListener('click', () => { el.hidden = true; retry(); }); };
   const busy = (b, v) => { if (b) { b.setAttribute('aria-disabled', String(v)); b.classList.toggle('is-busy', v); } };
 

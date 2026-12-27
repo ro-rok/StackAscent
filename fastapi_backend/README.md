@@ -1,4 +1,4 @@
-# GrindMate API
+# StackAscent API
 
 FastAPI and MongoDB.
 

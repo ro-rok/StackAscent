@@ -16383,7 +16383,7 @@
      }
     ]
    },
-   "note": "The result is what you reported from LeetCode. GrindMate did not run your code."
+   "note": "The result is what you reported from LeetCode. StackAscent did not run your code."
   },
   "GET /interviews/6b2f97ab083cf0447a8a29a4": {
    "constraints": "",
@@ -16521,7 +16521,7 @@
      }
     ]
    },
-   "note": "The result is what you reported from LeetCode. GrindMate did not run your code."
+   "note": "The result is what you reported from LeetCode. StackAscent did not run your code."
   },
   "GET /learning/map": {
    "nodes": [
@@ -22556,7 +22556,7 @@
    "weak_topics": []
   },
   "GET /users/me/llm": {
-   "billing_note": "With your own key the provider bills you directly, at its own prices. GrindMate never switches you to another model or payer without asking.",
+   "billing_note": "With your own key the provider bills you directly, at its own prices. StackAscent never switches you to another model or payer without asking.",
    "current": {
     "effort": "low",
     "model": "openai/gpt-oss-20b",

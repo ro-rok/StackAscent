@@ -27,7 +27,7 @@ const SHORT = 'Return the positions of the two numbers that add up to the target
 const APP = `${B}/app/#/focus/two-sum`;
 export const hero = () => `<section class="hero" aria-labelledby="hero-h" data-hero>${sky({ seed: 4, id: 'hero-sky', clear: 700, clouds: 0 })}<div class="clds" aria-hidden="true">${CLOUDS.map(cloud).join('')}</div>
 <div class="hero-in"><div class="hero-mtn">${terrain({ id: 'hero-mtn', view: '-50 160 1210 650', labels: true, start: true, flag: true, ropes: true })}</div>
-<div class="hero-copy"><h1 id="hero-h">Take only the help you need.</h1>
+<div class="hero-copy"><p class="hero-tag">Solve. Learn. Ascend.</p><h1 id="hero-h">Take only the help you need.</h1>
 <p class="lead">Practise company interview questions. When you get stuck, open one of six hint levels.</p>
 <div class="hero-acts"><a class="btn btn-1 btn-lg" data-start href="${APP}">Start with Two Sum</a><a class="btn btn-1 btn-lg" data-resume href="${APP}" hidden>Continue Two Sum</a><button class="btn btn-lg" type="button" data-next>I’m stuck, show level 1</button></div>
 <p class="hero-resume" data-resume-when hidden></p>

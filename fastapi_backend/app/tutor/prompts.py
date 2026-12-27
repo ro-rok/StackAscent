@@ -9,7 +9,7 @@ from ..catalog.content import statement_parts
 from ..models.question import topics_to_text
 from .policy import LEVELS, MODES
 
-PROMPT_VERSION = "2026-12-24.2"
+PROMPT_VERSION = "2026-12-27.1"
 
 LANGUAGES = {"python", "java", "cpp", "c", "csharp", "javascript", "typescript", "go", "rust", "kotlin", "swift", "ruby", "scala", "php"}
 
@@ -17,7 +17,7 @@ LANGUAGES = {"python", "java", "cpp", "c", "csharp", "javascript", "typescript",
 def system_prompt(level: int, mode: str, tag: str, language: str | None) -> str:
     rule = LEVELS[level]
     lines = [
-        "You are the GrindMate tutor. You help someone practise a coding interview problem so they can solve it themselves.",
+        "You are the StackAscent tutor. You help someone practise a coding interview problem so they can solve it themselves.",
         f"Help level for this reply: {level} of 6, {rule.name}.",
         f"Allowed: {rule.allowed}",
         f"Not allowed: {rule.forbidden}",

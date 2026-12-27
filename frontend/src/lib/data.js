@@ -84,13 +84,13 @@ export const ADMIN = Object.freeze({
 
 // ---- Page facts used by every concept, so claims stay identical ----
 export const FAQ = Object.freeze([
-  ['Is GrindMate.AI free?', 'Yes. There are no paid plans. The AI tutor has a daily budget of 30 requests and 25,000 tokens; adding your own Groq key lifts it.'],
+  ['Is StackAscent free?', 'Yes. There are no paid plans. The AI tutor has a daily budget of 30 requests and 25,000 tokens; adding your own Groq key lifts it.'],
   ['Does it run my code?', 'No. The editor is plain text. There is no code runner, test suite or judge.'],
   ['Will it tell me if my answer is correct?', 'No. Nothing is graded. You can ask the tutor’s Code review mode for comments, and you decide whether to log a question as solved or stuck.'],
   ['How do the hints work?', 'Six levels in a fixed order: Clarify Constraints, Identify Pattern, High-Level Approach, Pseudocode, Code Skeleton, Full Solution. Each unlocks after the one before it, and code only appears from level 5.'],
   ['Is my draft saved?', 'Yes, in this browser, as you type. It is not sent to your account, so it won’t follow you to another device.'],
   ['Which companies are covered?', 'Open Questions to see the full list. It changes when the lists are updated.'],
-  ['Is there a mobile app?', 'No. GrindMate.AI is a web app, and it is laid out for phones too.'],
+  ['Is there a mobile app?', 'No. StackAscent is a web app, and it is laid out for phones too.'],
   ['What if I forget my password?', 'Enter your email, answer your security question and choose a new password. It relies on the optional security question you set at sign-up.'],
   ['Are the AI replies here real?', 'In the workspace, yes. They come from a hosted model and can be wrong. Examples on these pages are written in advance and labelled.']
 ]);

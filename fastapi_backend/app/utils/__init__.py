@@ -1,5 +1,5 @@
 """
-Utility modules for GrindMate.AI backend
+Utility modules for StackAscent backend
 """
 
 from .timezone import get_utc_timezone, get_user_timezone

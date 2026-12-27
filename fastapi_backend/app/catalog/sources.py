@@ -84,7 +84,7 @@ async def latest_commit(source: Source) -> dict:
     try:
         async with httpx.AsyncClient(timeout=20.0, follow_redirects=False) as client:
             response = await client.get(f"https://api.github.com/repos/{source.repo}/commits", params={"per_page": 1},
-                                        headers={"Accept": "application/vnd.github+json", "User-Agent": "GrindMate"})
+                                        headers={"Accept": "application/vnd.github+json", "User-Agent": "StackAscent"})
         response.raise_for_status()
         head = response.json()[0]
         # The date the data was committed, which is not the date anyone fetched or built anything.

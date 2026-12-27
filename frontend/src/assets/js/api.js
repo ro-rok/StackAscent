@@ -1,4 +1,4 @@
-// Everything the GrindMate web app asks of its FastAPI backend, in one place.
+// Everything the StackAscent web app asks of its FastAPI backend, in one place.
 // It only ever calls the one address in config.js.
 const nativeFetch = window.fetch.bind(window);
 export const base = window.GM_API || '';
@@ -14,11 +14,11 @@ function setUser(u) { const was = user(); if (u) ls.set(UK, JSON.stringify(u)); 
 const take = (d) => { if (d?.csrf_token) ls.set(CK, d.csrf_token); const u = d?.user || d; if (u?.email && (u.id || u._id)) setUser(pick(u)); return d; };
 
 export class ApiError extends Error { constructor(status, message, data, retryAt) { super(message); this.status = status; this.data = data; this.retryAt = retryAt; } }
-const SAY = { 0: 'The GrindMate server isn’t answering. Check your connection and try again.', 401: 'Log in to do this.', 403: 'Your account can’t do this.', 404: 'That isn’t on the server any more.', 408: 'The server took too long to answer. Try again.', 429: 'Too many requests. Wait a minute and try again.' };
+const SAY = { 0: 'The StackAscent server isn’t answering. Check your connection and try again.', 401: 'Log in to do this.', 403: 'Your account can’t do this.', 404: 'That isn’t on the server any more.', 408: 'The server took too long to answer. Try again.', 429: 'Too many requests. Wait a minute and try again.' };
 function message(status, d) {
   const x = d?.detail; const t = typeof x === 'string' ? x : x?.error_message || x?.error || x?.message || d?.error_message || (Array.isArray(d?.errors) && d.errors.map((e) => e.message).filter(Boolean).join(' ')) || d?.message || (typeof d?.error === 'string' ? d.error : '');
   // A coded error is one the server wrote for people to read (a withheld reply, a provider that is down).
-  return status >= 500 && !d?.code ? 'The GrindMate server had a problem. Nothing you wrote was lost.' : t || SAY[status] || `The server answered with an error (${status}).`;
+  return status >= 500 && !d?.code ? 'The StackAscent server had a problem. Nothing you wrote was lost.' : t || SAY[status] || `The server answered with an error (${status}).`;
 }
 const qs = (o) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o || {})) if (v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)) p.set(k, Array.isArray(v) ? v.join(',') : v); const s = p.toString(); return s ? `?${s}` : ''; };
 

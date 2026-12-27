@@ -13,7 +13,7 @@ export function boot(key) {
 /* routes: [[pattern, viewFn, {nav, title}]] — pattern like '/companies/:slug'.
    viewFn(ctx) → { html, mount(root) → cleanup?, title?, nav?, bodyClass? }.
    ctx: { params, query, practice, go, refresh, reduced } */
-export function createApp({ key, mount = '#view', routes, notFound, home = '/companies', brand = 'GrindMate.AI', onRoute, transition }) {
+export function createApp({ key, mount = '#view', routes, notFound, home = '/companies', brand = 'StackAscent', onRoute, transition }) {
   const { practice, reduced } = boot(key);
   const root = $(mount);
   let cleanup = null, first = true, current = '', focusReturn = null;

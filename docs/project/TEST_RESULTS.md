@@ -2,6 +2,22 @@
 
 Run on 2026-12-24, macOS, Python 3.12, Node 22, MongoDB 8.0 on localhost, synthetic data.
 
+## StackAscent rename (2026-12-27)
+macOS, Python 3.12, Node 22, MongoDB 8.0 on localhost, invented data.
+
+| Run | Result |
+|---|---|
+| `python -m pytest -q` | 135 passed, 1 warning |
+| `node --test` | 12 passed |
+| `npm run e2e` | 15 of 15 passed |
+| Account made on the previous code, then read by the renamed code on the same database | old session accepted, old password signs in, saved flashcard present |
+| 9 screens × day and night × 1440 px and 390 px, no-backend preview | no old name in visible text or labels, no sideways scroll, no page errors |
+| Home header at 360 px and 320 px | one line, no overflow |
+| `gitleaks` on the changed files and the diff | no leaks |
+
+Not run: `ruff` and `pip-audit` (not installed here; CI runs them), Safari, Firefox, real phones, a live model call with the
+renamed prompt, and anything against production apart from one read-only preflight request.
+
 ## Baseline (commit 8439780)
 | Run | Result |
 |---|---|

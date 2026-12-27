@@ -26,7 +26,7 @@ const groups = [
 const map = `<main class="frame pv-map"><div><h1>Every page</h1><p class="muted">Sample data: invented companies and one invented learner. Nothing is sent anywhere, and changes are forgotten on reload.</p></div>${groups.map(([title, pages]) => `<section><h2>${title}</h2><ul>${pages.map(([href, name, note]) => `<li><a href="${href}">${name}${note ? `<span>${note}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('')}</main>`;
 
 fs.cpSync(from, path.join(out, 'preview'), { recursive: true });
-fs.writeFileSync(path.join(out, 'preview', 'index.html'), doc({ key: KEY, title: 'Every page · GrindMate.AI preview', desc: 'Preview', index: false, css: ['tokens', 'workspace', 'app'].map((x) => `/assets/css/${x}.css`), body: map, scripts: [] }));
+fs.writeFileSync(path.join(out, 'preview', 'index.html'), doc({ key: KEY, title: 'Every page · StackAscent preview', desc: 'Preview', index: false, css: ['tokens', 'workspace', 'app'].map((x) => `/assets/css/${x}.css`), body: map, scripts: [] }));
 
 const add = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const f = path.join(dir, e.name); if (e.isDirectory()) add(f); else if (e.name.endsWith('.html')) fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<script src="/config.js"></script>', '<script src="/config.js"></script>\n<script src="/preview/mock.js"></script>\n<link rel="stylesheet" href="/preview/preview.css">')); } };
 add(out);

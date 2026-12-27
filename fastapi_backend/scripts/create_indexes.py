@@ -23,7 +23,7 @@ from app.init_db import create_indexes, list_indexes
 async def main():
     """Create all MongoDB indexes."""
     print("=" * 80)
-    print("GrindMate.AI - MongoDB Index Creation")
+    print("StackAscent - MongoDB Index Creation")
     print("=" * 80)
     print()
     

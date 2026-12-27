@@ -30,4 +30,4 @@ production or against a live model.
 | Automated end-to-end browser tests | Done, local | 15 journeys in headless Chrome; not in CI, no Safari or Firefox |
 | Browser extension (optional) | **Not built** | Left until the core is proven |
 | Removing the old Rails and React code | **Not done** | Not verified safe |
-| Deployment | **Not done** | Not authorised |
+| Deployment | Partial | API deployed 2026-12-26 at the owner's instruction; the public site still serves the old React app. See `../DEPLOYMENT_STACKASCENT.md` |

@@ -24,7 +24,7 @@ async def ensure_content(db, problem: dict) -> dict:
     try:
         async with httpx.AsyncClient(timeout=12.0, follow_redirects=False) as client:
             response = await client.post(URL, json={"query": QUERY, "variables": {"slug": problem["slug"]}},
-                                         headers={"Content-Type": "application/json", "User-Agent": "GrindMate"})
+                                         headers={"Content-Type": "application/json", "User-Agent": "StackAscent"})
         response.raise_for_status()
         question = (response.json().get("data") or {}).get("question") or {}
     except (httpx.HTTPError, ValueError):

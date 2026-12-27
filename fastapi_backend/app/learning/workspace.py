@@ -123,7 +123,7 @@ async def compare(db, user_id, first: str, second: str) -> dict:
         (a.get(field) or "").splitlines(), (b.get(field) or "").splitlines(), "before", "after", lineterm=""))
     return {"before": snapshot_public(a), "after": snapshot_public(b), "code_diff": diff("code"),
             "explanation_diff": diff("explanation"),
-            "note": "Complexity and reasoning are as you wrote them. GrindMate has not run or verified either version."}
+            "note": "Complexity and reasoning are as you wrote them. StackAscent has not run or verified either version."}
 
 
 # ---- the timeline ----

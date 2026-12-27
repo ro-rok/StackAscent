@@ -1,5 +1,5 @@
 export const PRODUCT = Object.freeze({
-  name: 'GrindMate.AI',
+  name: 'StackAscent',
   category: 'company-targeted LeetCode/DSA interview practice',
   platform: 'web-first',
   aiProviderNote: 'Groq-hosted Llama 3.1 8B in production; simulated here',

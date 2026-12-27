@@ -82,7 +82,7 @@ async def _llm_settings(db, user_id: str) -> dict:
     return {"providers": [{"id": p, "name": name, **status[p]} for p, name in registry.PROVIDERS.items()],
             "models": registry.public_models(), "current": current,
             "billing_note": "With your own key the provider bills you directly, at its own prices. "
-                            "GrindMate never switches you to another model or payer without asking."}
+                            "StackAscent never switches you to another model or payer without asking."}
 
 
 @router.get("/users/me/llm")

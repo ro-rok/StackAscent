@@ -49,7 +49,7 @@ except where an administrator has corrected them.
   rates are stored divided by 100 twice; the parser corrects this.
 - snehasishroy: `ID, URL, Title, Difficulty, Acceptance %, Frequency %`. No topics.
 
-## Against the data GrindMate holds today
+## Against the data StackAscent holds today
 **Not compared: there is no access to the production database, and the repository holds no data.** The old code
 imported from the upstream's main branch, but which day's copy production holds is unknown. To compare, run
 these against a restored copy (both only read):

@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     backend_base_url: str = "http://localhost:8000"
     frontend_origins: str = (
         "http://localhost:5173,http://localhost:3000,"
+        "https://stackascent.vercel.app,"
         "https://grind-mate-ai.vercel.app,https://grindmate-ai.vercel.app"
     )
     # How many reverse proxies sit in front of the app. 0 means X-Forwarded-For is ignored.

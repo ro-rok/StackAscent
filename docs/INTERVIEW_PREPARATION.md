@@ -1,10 +1,10 @@
-# Explaining GrindMate in an interview
+# Explaining StackAscent in an interview
 
 Say only what you understand and can show. The upgrade was built with an AI coding agent; say so if asked,
 and read the code behind each answer below before using it.
 
 ## 30 seconds
-GrindMate is a companion to LeetCode. You pick a question a company is reported to ask, try it, and ask for
+StackAscent is a companion to LeetCode. You pick a question a company is reported to ask, try it, and ask for
 help one level at a time, from clarifying the constraints up to a full solution. It remembers how much help
 you needed and brings the question back for revision. It is a FastAPI service, MongoDB and a dependency-free
 web app, and it never pretends to run your code.

@@ -35,7 +35,7 @@ def create_app() -> FastAPI:
         logger.warning("Configuration: %s", problem)
 
     docs = None if settings.is_production else "/docs"
-    app = FastAPI(title="GrindMate API", lifespan=lifespan, docs_url=docs, redoc_url=None,
+    app = FastAPI(title="StackAscent API", lifespan=lifespan, docs_url=docs, redoc_url=None,
                   openapi_url=None if settings.is_production else "/openapi.json")
 
     # The last one added runs first. CORS stays outermost so that refusals are readable by the web app.
@@ -53,7 +53,7 @@ def create_app() -> FastAPI:
 
     @app.get("/")
     def root():
-        return {"name": "GrindMate API", "status": "running", "health": "/health"}
+        return {"name": "StackAscent API", "status": "running", "health": "/health"}
 
     @app.get("/health")
     async def health(db=Depends(get_database)):

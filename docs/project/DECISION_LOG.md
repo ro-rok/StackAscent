@@ -20,3 +20,4 @@ Each row is a decision, its reason, and therefore what it rules out.
 | 14 | UI research was one Refero pass (grouped lists with counts, tabs, thin dividers), used only as inspiration; the existing design system was kept. | Requirement: preserve the Ascend design. |
 | 15 | No dataset source is approved until the permission held is written down in configuration. | None of the candidates states a licence, and public is not permission. |
 | 16 | An import retires entries and never deletes them; an emptied period in a source counts as data. | Learner records point at problems, and rolling windows empty legitimately. |
+| 17 | The product is named StackAscent. Public wording changes; database names, storage keys, cookie names, routes, environment variables and migration records do not. | The owner chose the name. Renaming stored identifiers would lose data or break what is deployed. |

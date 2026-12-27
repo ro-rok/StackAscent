@@ -4,7 +4,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here
 const conf = JSON.parse(fs.readFileSync(path.join(here, 'vercel.json'), 'utf8'));
 const pattern = (s) => new RegExp(`^${s.replace(/\/:\w+\*/g, '(?:/.*)?').replace(/:\w+/g, '[^/]+')}/?$`);
 const rewrites = conf.rewrites.map((r) => [pattern(r.source), r.destination]), redirects = conf.redirects.map((r) => [pattern(r.source), r.destination]);
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 const find = (p) => { const f = path.join(root, path.normalize(p)); if (f !== root && !f.startsWith(root + path.sep)) return null; for (const x of [f, path.join(f, 'index.html')]) if (fs.existsSync(x) && fs.statSync(x).isFile()) return x; return null; };
 http.createServer((req, res) => {
   let p = '/'; try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch {}
