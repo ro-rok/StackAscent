@@ -1,18 +1,16 @@
 # Moving to the StackAscent address
 
-Nothing here has been done yet. Every step changes production, so each one is the owner's to take or approve.
+The move was made on 2026-12-27. Every step changes production, so each one was the owner's to take.
 
 ## Where things stand (2026-12-27)
 
 | Piece | State |
 |---|---|
-| API | Live at `https://grindmate-ai.onrender.com`, built from `master`, still answering as "GrindMate API" until this branch is merged |
-| Public site | `https://grind-mate-ai.vercel.app` still serves the **old React app**: the Vercel project's Root Directory has not been switched to `frontend` |
-| `https://stackascent.vercel.app` | Answers `DEPLOYMENT_NOT_FOUND`, so nothing is deployed there. **Not confirmed as available**: that is only known when the owner adds it to the project |
-| API access from the new address | Refused today (a preflight from `https://stackascent.vercel.app` answers 400) |
-
-The address could not be checked through the Vercel project itself: the Vercel command line on this computer is signed in
-to a different account (team `interview-notes`) than the one that owns the project.
+| Public site | `https://stackascent.vercel.app` serves the new app from `frontend/` |
+| Previous address | `https://grind-mate-ai.vercel.app` redirects to it (temporary, 307) |
+| API | `https://grindmate-ai.onrender.com`, accepting requests from the new address |
+| Saved progress | A read-only check found no learner records on pre-migration question ids |
+| Not yet checked | Signing in on the live site, Safari in particular |
 
 `stackascent.com` is held by a domain marketplace (BrandBucket name servers). `stackascent.dev` and `stackascent.io`
 had no name servers, which suggests but does not prove they are unregistered. A web search found no product called
@@ -34,15 +32,15 @@ value there wins over the new default in `app/config.py`, so it must be edited. 
 
 ## Order of work
 
-- [ ] 1. Review this branch and merge it to `master`. Render redeploys the API (use **Deploy latest commit** if it does not).
-- [ ] 2. In Vercel: **Settings → Build and Deployment → Root Directory** `frontend`; check `VITE_API_URL`; redeploy without the build cache.
+- [x] 1. Review this branch and merge it to `master`. Render redeploys the API (use **Deploy latest commit** if it does not).
+- [x] 2. In Vercel: **Settings → Build and Deployment → Root Directory** `frontend`; check `VITE_API_URL`; redeploy without the build cache.
 - [ ] 3. Check the site on the **current** address first: sign in, open a question, take one hint, refresh.
-- [ ] 4. In Vercel: **Settings → Domains → Add** `stackascent.vercel.app`. Keep `grind-mate-ai.vercel.app` attached.
+- [x] 4. In Vercel: **Settings → Domains → Add** `stackascent.vercel.app`. Keep `grind-mate-ai.vercel.app` attached.
       If Vercel refuses the name, stop and choose another.
-- [ ] 5. In Render: set `FRONTEND_ORIGINS` as above and redeploy.
+- [x] 5. In Render: set `FRONTEND_ORIGINS` as above and redeploy.
 - [ ] 6. On the new address: sign up or sign in, save a draft, sign out. Share the link somewhere private and check the card.
 - [ ] 7. Weeks later, decide on the redirect below.
-- [ ] 8. Optional: rename the GitHub repository and set its description and website (drafts in [REBRAND.md](REBRAND.md)).
+- [x] 8. Optional: rename the GitHub repository and set its description and website (drafts in [REBRAND.md](REBRAND.md)).
 
 ## The previous address
 

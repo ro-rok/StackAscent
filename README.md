@@ -27,6 +27,16 @@ It is a companion to LeetCode: you try a question there and **take only the help
 
 StackAscent does not run or judge code, does not use Premium content, and predicts no hiring result.
 
+## A look inside
+
+<p><img src="docs/brand/workspace.png" alt="The workspace: a draft beside the help levels, with level 2 of 6 open" width="100%"></p>
+<p>
+  <img src="docs/brand/review.png" alt="The review page: questions due again, the mistake notebook and flashcards" width="75%">
+  <img src="docs/brand/phone-night.png" alt="The route page on a phone in the night theme" width="22%">
+</p>
+
+Screenshots use made-up sample data.
+
 ## Engineering
 
 A modular monolith: one FastAPI service, one MongoDB database and a static web app with no third-party packages.
@@ -49,8 +59,8 @@ flowchart LR
 | **Adaptive learning** | Fixed rules shown to the learner, not model guesses: review after 3, 7 and 21 days, moved by how much help was used. [Architecture](docs/ARCHITECTURE.md) |
 | **Testing** | API tests against a real MongoDB, web unit tests and end-to-end journeys in headless Chrome. [Results](docs/project/TEST_RESULTS.md) |
 
-**Status:** the API is deployed. The public web address still serves the earlier React app until the
-[deployment checklist](docs/DEPLOYMENT_STACKASCENT.md) is done. Only Groq has had a small live check (OpenAI and
+**Status:** live at [stackascent.vercel.app](https://stackascent.vercel.app/), with the API on Render's free tier, so the
+first request after a quiet spell is slow. Only Groq has had a small live check (OpenAI and
 Anthropic are tested with mocks), and the repository contains no company data.
 See the [feature status](docs/project/FEATURE_STATUS_MATRIX.md) and [known limitations](docs/project/KNOWN_LIMITATIONS.md).
 
